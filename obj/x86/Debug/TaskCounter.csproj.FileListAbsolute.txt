@@ -1,0 +1,20 @@
+c:\users\marcius\documents\visual studio 2010\Projects\WindowsFormsApplication1\WindowsFormsApplication1\bin\Debug\TaskCounter.exe
+c:\users\marcius\documents\visual studio 2010\Projects\WindowsFormsApplication1\WindowsFormsApplication1\bin\Debug\TaskCounter.pdb
+c:\users\marcius\documents\visual studio 2010\Projects\WindowsFormsApplication1\WindowsFormsApplication1\obj\x86\Debug\ResolveAssemblyReference.cache
+c:\users\marcius\documents\visual studio 2010\Projects\WindowsFormsApplication1\WindowsFormsApplication1\obj\x86\Debug\TaskCounter.Properties.Resources.resources
+c:\users\marcius\documents\visual studio 2010\Projects\WindowsFormsApplication1\WindowsFormsApplication1\obj\x86\Debug\GenerateResource.read.1.tlog
+c:\users\marcius\documents\visual studio 2010\Projects\WindowsFormsApplication1\WindowsFormsApplication1\obj\x86\Debug\GenerateResource.write.1.tlog
+c:\users\marcius\documents\visual studio 2010\Projects\WindowsFormsApplication1\WindowsFormsApplication1\obj\x86\Debug\TaskCounter.exe
+c:\users\marcius\documents\visual studio 2010\Projects\WindowsFormsApplication1\WindowsFormsApplication1\obj\x86\Debug\TaskCounter.pdb
+c:\users\marcius\documents\visual studio 2010\Projects\WindowsFormsApplication1\WindowsFormsApplication1\obj\x86\Debug\TaskCounter.ctTask.resources
+c:\users\marcius\documents\visual studio 2010\Projects\WindowsFormsApplication1\WindowsFormsApplication1\obj\x86\Debug\TaskCounter.frmMain.resources
+D:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Debug\TaskCounter.exe
+D:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Debug\TaskCounter.pdb
+D:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\bin\Debug\TaskCounter.exe
+D:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\bin\Debug\TaskCounter.pdb
+D:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Debug\ResolveAssemblyReference.cache
+D:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Debug\TaskCounter.ctTask.resources
+D:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Debug\TaskCounter.frmMain.resources
+D:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Debug\TaskCounter.Properties.Resources.resources
+D:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Debug\GenerateResource.read.1.tlog
+D:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Debug\GenerateResource.write.1.tlog
