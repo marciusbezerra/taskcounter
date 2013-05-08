@@ -17,12 +17,12 @@ namespace TaskCounter
             InitializeComponent();
         }
 
-        private void AddTask(string taskName, TimeSpan ETA, bool ok)
+        private void AddTask(string taskName, TimeSpan ETA, ctTask.StatusTarefa status)
         {
             ctTask ctt = new ctTask();
 
             ctt.Dock = System.Windows.Forms.DockStyle.Top;
-            ctt.Ok = ok;
+            ctt.Status = status;
             ctt.HoraInicial = TimeSpan.Zero;
             ctt.Task = taskName;
             ctt.TempoDecorrido = TimeSpan.Zero;
@@ -32,14 +32,21 @@ namespace TaskCounter
             RowStyle style = new RowStyle(SizeType.AutoSize);
             tlp.RowStyles.Add(style);
 
+            ctt.OnChangeStatus += new ctTask.OnChangeStatusHandler(ctt_OnChangeStatus);
+
             tlp.Controls.Add(ctt, 0, r);
+        }
+
+        void ctt_OnChangeStatus(ctTask.StatusTarefa novoStatus)
+        {
+            AtualizaExibicao();
         }
 
         private void btAdd_Click(object sender, EventArgs e)
         {
             try
             {
-                AddTask(txTask.Text, TimeSpan.Parse(txETA.Text), false);
+                AddTask(txTask.Text, TimeSpan.Parse(txETA.Text), ctTask.StatusTarefa.EmEspera);
                 txTask.ResetText();
                 txETA.ResetText();
                 txTask.Focus();
@@ -52,15 +59,6 @@ namespace TaskCounter
             }
         }
 
-        private void btRemove_Click(object sender, EventArgs e)
-        {
-            foreach (ctTask ctt in tlp.Controls.OfType<ctTask>())
-            {
-                if (ctt.Ok)
-                    tlp.Controls.Remove(ctt);
-            }
-        }
-
         private void tmr_Tick(object sender, EventArgs e)
         {
             TimeSpan totalEstimado = TimeSpan.Zero;
@@ -70,7 +68,7 @@ namespace TaskCounter
             {
                 totalEstimado += ctt.TempoEstimado;
                 totalDecorrido += ctt.TempoDecorrido;
-                if (!ctt.Ok)
+                if ((ctt.Status == ctTask.StatusTarefa.EmAndamento) || (ctt.Status == ctTask.StatusTarefa.Diaria))
                     previsaoTermino +=
                         ctt.TempoEstimado > ctt.TempoDecorrido ?
                         ctt.TempoEstimado - ctt.TempoDecorrido :
@@ -93,7 +91,7 @@ namespace TaskCounter
                 string dataPath = GetDataPath();
                 ds.TaskSaveDataTable ts = new ds.TaskSaveDataTable();
                 foreach (ctTask ctt in tlp.Controls.OfType<ctTask>())
-                    ts.AddTaskSaveRow(ctt.Task, ctt.TempoEstimado, ctt.Ok);
+                    ts.AddTaskSaveRow(ctt.Task, ctt.TempoEstimado, (Int32)ctt.Status);
                 ts.WriteXml(dataPath);
             }
             catch (Exception ex)
@@ -106,6 +104,15 @@ namespace TaskCounter
         {
             try
             {
+                cbExibir.Items.Add("Diárias e em andamento");
+                cbExibir.Items.Add("Em Andamento");
+                cbExibir.Items.Add("Completas");
+                cbExibir.Items.Add("Diárias");
+                cbExibir.Items.Add("Canceladas");
+                cbExibir.Items.Add("Em Espera");
+
+                cbExibir.SelectedIndex = 0;
+
                 string dataPath = GetDataPath();
                 if (File.Exists(dataPath))
                 {
@@ -113,8 +120,11 @@ namespace TaskCounter
                     ds.TaskSaveDataTable ts = new ds.TaskSaveDataTable();
                     ts.ReadXml(dataPath);
                     foreach (ds.TaskSaveRow tsr in ts)
-                        AddTask(tsr.Tarefa, tsr.ETA, tsr.OK);
+                        AddTask(tsr.Tarefa, tsr.ETA, tsr.IsStatusNull() ?
+                            ctTask.StatusTarefa.EmEspera : (ctTask.StatusTarefa)tsr.Status);
                 }
+
+                AtualizaExibicao();
             }
             catch (Exception ex)
             {
@@ -136,20 +146,34 @@ namespace TaskCounter
 
         private void frmMain_FormClosing(object sender, FormClosingEventArgs e)
         {
-            var save = Confirm("Deseja gravar modificações em tarefas?");
+            var save = Util.Confirm("Deseja gravar modificações em tarefas?");
             if (save == DialogResult.Yes)
                 SaveData();
             e.Cancel = (save == DialogResult.Cancel);
         }
 
-        private static DialogResult Confirm(string msg)
-        {
-            return MessageBox.Show(msg, "Atenção", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
-        }
-
         private void frmMain_Load(object sender, EventArgs e)
         {
             LoadData();
+        }
+
+        private void cbExibir_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            AtualizaExibicao();
+        }
+
+        private void AtualizaExibicao()
+        {
+            var exibir = cbExibir.SelectedIndex - 1;
+
+            foreach (ctTask ctt in tlp.Controls.OfType<ctTask>())
+            {
+                if ((exibir == -1) && (ctt.Status == ctTask.StatusTarefa.Diaria
+                    || ctt.Status == ctTask.StatusTarefa.EmAndamento))
+                    ctt.Visible = true;
+                else
+                    ctt.Visible = (ctt.Status == (ctTask.StatusTarefa)exibir);
+            }
         }
     }
 }

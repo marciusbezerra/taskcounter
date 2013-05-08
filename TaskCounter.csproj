@@ -55,6 +55,10 @@
     <Compile Include="ctTask.Designer.cs">
       <DependentUpon>ctTask.cs</DependentUpon>
     </Compile>
+    <Compile Include="ds.cs">
+      <DependentUpon>ds.xsd</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="ds.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

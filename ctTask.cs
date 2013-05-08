@@ -13,8 +13,19 @@ namespace TaskCounter
     {
         private const string TXT_INICIO = ">";
         private const string TXT_TERMINO = "||";
-
         private TimeSpan horaInicial;
+
+        public delegate void OnChangeStatusHandler(StatusTarefa novoStatus);
+        public event OnChangeStatusHandler OnChangeStatus;
+
+        public enum StatusTarefa
+        {
+            EmAndamento = 0,
+            Completa = 1,
+            Diaria = 2,
+            Cancelada = 3,
+            EmEspera = 4
+        }
 
         public TimeSpan HoraInicial
         {
@@ -89,10 +100,20 @@ namespace TaskCounter
             }
         }
 
-        public bool Ok
+        public StatusTarefa Status
         {
-            set { ckOk.Checked = value; }
-            get { return ckOk.Checked; }
+            set
+            {
+                var statusInt = (Int32)value;
+                var radioButton = (from r in gbStatus.Controls.OfType<RadioButton>()
+                                  where Convert.ToInt32(r.Tag) == statusInt
+                                  select r).FirstOrDefault();
+                radioButton.Checked = true;
+            }
+            get {
+                var radioButton = gbStatus.Controls.OfType<RadioButton>()
+                    .FirstOrDefault(r => r.Checked);
+                return (StatusTarefa)Convert.ToInt32(radioButton.Tag); }
         }
 
         public ctTask()
@@ -123,6 +144,9 @@ namespace TaskCounter
         private void StartTask()
         {
             btStartStop.Text = TXT_TERMINO;
+            if ((!rbDiaria.Checked) && (!rbEmAndamento.Checked))
+                rbEmAndamento.Checked = true;
+
             tmr.Tag = 1;
             lbTask.ForeColor = Color.Blue;
             if (tempoDecorrido == TimeSpan.Zero)
@@ -144,7 +168,7 @@ namespace TaskCounter
 
         private void ckOk_CheckedChanged(object sender, EventArgs e)
         {
-            if (ckOk.Checked)
+            if ((rbCompletada.Checked) || (rbCancelada.Checked))
             {
                 lbTask.Font = new Font(lbTask.Font,  FontStyle.Strikeout | FontStyle.Italic);
                 btStartStop.Enabled = false;
@@ -177,12 +201,39 @@ namespace TaskCounter
                 lbETA.Visible = true;
                 txETA.Visible = false;
                 lbOk.Visible = false;
-                btStartStop.Enabled = !ckOk.Checked;
+                btStartStop.Enabled = !((rbCompletada.Checked) || (rbCancelada.Checked));
             }
             catch (Exception ex)
             {
                 Util.MsgErro(ex.Message);
             }
+        }
+
+        private void lnkRemover_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            if (Util.Confirm("Remover esta tarefa?") == DialogResult.Yes)
+                Parent.Controls.Remove(this);
+        }
+
+        private void rbEmAndamento_CheckedChanged(object sender, EventArgs e)
+        {
+            var radioButton = (from r in gbStatus.Controls.OfType<RadioButton>()
+                              where r.Checked
+                              select r).FirstOrDefault();
+
+            var novoStatus = (StatusTarefa)Convert.ToInt32(radioButton.Tag);
+
+            switch (novoStatus)
+            {
+                case StatusTarefa.Completa:
+                case StatusTarefa.Cancelada:
+                case StatusTarefa.EmEspera:
+                    EndTask();
+                    break;
+            }
+
+            if (OnChangeStatus != null)
+                OnChangeStatus(novoStatus);
         }
     }
 }

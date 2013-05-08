@@ -1,0 +1,8 @@
+E:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\bin\Release\TaskCounter.exe
+E:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\bin\Release\TaskCounter.pdb
+E:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Release\TaskCounter.ctTask.resources
+E:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Release\TaskCounter.frmMain.resources
+E:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Release\TaskCounter.Properties.Resources.resources
+E:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Release\TaskCounter.csproj.GenerateResource.Cache
+E:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Release\TaskCounter.exe
+E:\Servicos\Para o CD RW\Prog\C# .NET\TaskCounter\obj\x86\Release\TaskCounter.pdb

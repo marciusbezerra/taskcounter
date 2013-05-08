@@ -31,7 +31,6 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             this.panel1 = new System.Windows.Forms.Panel();
-            this.btRemove = new System.Windows.Forms.Button();
             this.label7 = new System.Windows.Forms.Label();
             this.txETA = new System.Windows.Forms.MaskedTextBox();
             this.txTask = new System.Windows.Forms.TextBox();
@@ -54,6 +53,8 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.tmr = new System.Windows.Forms.Timer(this.components);
+            this.cbExibir = new System.Windows.Forms.ComboBox();
+            this.label8 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.pnlTasks.SuspendLayout();
             this.statusStrip1.SuspendLayout();
@@ -63,7 +64,8 @@
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.btRemove);
+            this.panel1.Controls.Add(this.label8);
+            this.panel1.Controls.Add(this.cbExibir);
             this.panel1.Controls.Add(this.label7);
             this.panel1.Controls.Add(this.txETA);
             this.panel1.Controls.Add(this.txTask);
@@ -75,22 +77,11 @@
             this.panel1.Size = new System.Drawing.Size(837, 48);
             this.panel1.TabIndex = 1;
             // 
-            // btRemove
-            // 
-            this.btRemove.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btRemove.Location = new System.Drawing.Point(745, 17);
-            this.btRemove.Name = "btRemove";
-            this.btRemove.Size = new System.Drawing.Size(86, 23);
-            this.btRemove.TabIndex = 3;
-            this.btRemove.Text = "Remover Ok";
-            this.btRemove.UseVisualStyleBackColor = true;
-            this.btRemove.Click += new System.EventHandler(this.btRemove_Click);
-            // 
             // label7
             // 
             this.label7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(588, 4);
+            this.label7.Location = new System.Drawing.Point(540, 4);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(53, 13);
             this.label7.TabIndex = 4;
@@ -99,10 +90,10 @@
             // txETA
             // 
             this.txETA.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.txETA.Location = new System.Drawing.Point(591, 20);
+            this.txETA.Location = new System.Drawing.Point(543, 20);
             this.txETA.Mask = "00:00:00";
             this.txETA.Name = "txETA";
-            this.txETA.Size = new System.Drawing.Size(56, 20);
+            this.txETA.Size = new System.Drawing.Size(70, 20);
             this.txETA.TabIndex = 1;
             // 
             // txTask
@@ -111,7 +102,7 @@
                         | System.Windows.Forms.AnchorStyles.Right)));
             this.txTask.Location = new System.Drawing.Point(7, 20);
             this.txTask.Name = "txTask";
-            this.txTask.Size = new System.Drawing.Size(578, 20);
+            this.txTask.Size = new System.Drawing.Size(530, 20);
             this.txTask.TabIndex = 0;
             this.txTask.Enter += new System.EventHandler(this.txTask_Enter);
             // 
@@ -127,7 +118,7 @@
             // btAdd
             // 
             this.btAdd.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btAdd.Location = new System.Drawing.Point(653, 18);
+            this.btAdd.Location = new System.Drawing.Point(618, 18);
             this.btAdd.Name = "btAdd";
             this.btAdd.Size = new System.Drawing.Size(86, 23);
             this.btAdd.TabIndex = 2;
@@ -138,12 +129,11 @@
             // pnlTasks
             // 
             this.pnlTasks.AutoScroll = true;
-            this.pnlTasks.Controls.Add(this.statusStrip1);
             this.pnlTasks.Controls.Add(this.tlp);
             this.pnlTasks.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlTasks.Location = new System.Drawing.Point(0, 48);
             this.pnlTasks.Name = "pnlTasks";
-            this.pnlTasks.Size = new System.Drawing.Size(837, 291);
+            this.pnlTasks.Size = new System.Drawing.Size(837, 269);
             this.pnlTasks.TabIndex = 2;
             // 
             // statusStrip1
@@ -156,7 +146,7 @@
             this.tslDecorrido,
             this.toolStripStatusLabel5,
             this.tslTermino});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 269);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 317);
             this.statusStrip1.Name = "statusStrip1";
             this.statusStrip1.Size = new System.Drawing.Size(837, 22);
             this.statusStrip1.TabIndex = 3;
@@ -289,12 +279,34 @@
             this.tmr.Interval = 1000;
             this.tmr.Tick += new System.EventHandler(this.tmr_Tick);
             // 
+            // cbExibir
+            // 
+            this.cbExibir.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.cbExibir.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbExibir.FormattingEnabled = true;
+            this.cbExibir.Location = new System.Drawing.Point(710, 19);
+            this.cbExibir.Name = "cbExibir";
+            this.cbExibir.Size = new System.Drawing.Size(121, 21);
+            this.cbExibir.TabIndex = 5;
+            this.cbExibir.SelectedIndexChanged += new System.EventHandler(this.cbExibir_SelectedIndexChanged);
+            // 
+            // label8
+            // 
+            this.label8.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(707, 4);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(35, 13);
+            this.label8.TabIndex = 6;
+            this.label8.Text = "Exibir:";
+            // 
             // frmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(837, 339);
             this.Controls.Add(this.pnlTasks);
+            this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.panel1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmMain";
@@ -311,6 +323,7 @@
             this.tableLayoutPanel2.ResumeLayout(false);
             this.tableLayoutPanel2.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -338,8 +351,9 @@
         private System.Windows.Forms.ToolStripStatusLabel tslDecorrido;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel5;
         private System.Windows.Forms.ToolStripStatusLabel tslTermino;
-        private System.Windows.Forms.Button btRemove;
         private System.Windows.Forms.Timer tmr;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.ComboBox cbExibir;
     }
 }
 

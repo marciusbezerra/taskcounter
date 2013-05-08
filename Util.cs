@@ -12,5 +12,10 @@ namespace TaskCounter
         {
             MessageBox.Show(msg, "Erro!", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+
+        public static DialogResult Confirm(string msg)
+        {
+            return MessageBox.Show(msg, "Atenção", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+        }
     }
 }
