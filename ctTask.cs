@@ -30,8 +30,8 @@ namespace TaskCounter
         public TimeSpan HoraInicial
         {
             get { return horaInicial; }
-            set 
-            { 
+            set
+            {
                 horaInicial = value;
                 lbStart.Text = TimeToStr(horaInicial);
             }
@@ -40,9 +40,9 @@ namespace TaskCounter
         public static string TimeToStr(TimeSpan tempo, bool comMilisegundos = true)
         {
             if (comMilisegundos)
-                return String.Format("{0:00}:{1:00}:{2:00}:{3:000}", 
-                    new object[] 
-                    { 
+                return String.Format("{0:00}:{1:00}:{2:00}:{3:000}",
+                    new object[]
+                    {
                         tempo.Hours,
                         tempo.Minutes,
                         tempo.Seconds,
@@ -51,8 +51,8 @@ namespace TaskCounter
                     );
             else
                 return String.Format("{0:00}:{1:00}:{2:00}",
-                    new object[] 
-                    { 
+                    new object[]
+                    {
                         tempo.Hours,
                         tempo.Minutes,
                         tempo.Seconds
@@ -65,8 +65,8 @@ namespace TaskCounter
         public TimeSpan TempoEstimado
         {
             get { return tempoEstimado; }
-            set 
-            { 
+            set
+            {
                 tempoEstimado = value;
                 lbETA.Text = TimeToStr(tempoEstimado);
             }
@@ -77,8 +77,8 @@ namespace TaskCounter
         public TimeSpan TempoDecorrido
         {
             get { return tempoDecorrido; }
-            set 
-            { 
+            set
+            {
                 tempoDecorrido = value;
                 lbEnlapsed.Text = TimeToStr(tempoDecorrido);
                 if (tempoDecorrido > tempoEstimado)
@@ -93,8 +93,8 @@ namespace TaskCounter
         public string Task
         {
             get { return task; }
-            set 
-            { 
+            set
+            {
                 task = value;
                 lbTask.Text = task;
             }
@@ -106,15 +106,22 @@ namespace TaskCounter
             {
                 var statusInt = (Int32)value;
                 var radioButton = (from r in gbStatus.Controls.OfType<RadioButton>()
-                                  where Convert.ToInt32(r.Tag) == statusInt
-                                  select r).FirstOrDefault();
+                                   where Convert.ToInt32(r.Tag) == statusInt
+                                   select r).FirstOrDefault();
                 radioButton.Checked = true;
             }
-            get {
+            get
+            {
                 var radioButton = gbStatus.Controls.OfType<RadioButton>()
                     .FirstOrDefault(r => r.Checked);
-                return (StatusTarefa)Convert.ToInt32(radioButton.Tag); }
+                return (StatusTarefa)Convert.ToInt32(radioButton.Tag);
+            }
         }
+
+        private bool minutesRemain01Displayed;
+        private bool minutesRemain03Displayed;
+        private bool minutesRemain05Displayed;
+        private bool minutesFinishDisplayed;
 
         public ctTask()
         {
@@ -160,8 +167,37 @@ namespace TaskCounter
         {
             TimeSpan horaAtual = DateTime.Now - DateTime.MinValue;
 
+            var minutesRemain05 = TimeSpan.FromMinutes(5);
+            var minutesRemain03 = TimeSpan.FromMinutes(3);
+            var minutesRemain01 = TimeSpan.FromMinutes(1);
+
             if ((int)tmr.Tag == 1)
+            {
                 TempoDecorrido = (horaAtual - (HoraInicial + TempoParado));
+                if (tempoEstimado >= minutesRemain03)
+                {
+                    if (!minutesRemain01Displayed && tempoDecorrido < tempoEstimado && ((tempoEstimado - tempoDecorrido) < minutesRemain01))
+                    {
+                        Util.ShowToast(task, $"Faltam menos que {TimeToStr(minutesRemain01, false)} para a finalização da tarefa...");
+                        minutesRemain01Displayed = true;
+                    }
+                    else if (!minutesRemain03Displayed && tempoDecorrido < tempoEstimado && ((tempoEstimado - tempoDecorrido) < minutesRemain03))
+                    {
+                        Util.ShowToast(task, $"Faltam menos que {TimeToStr(minutesRemain03, false)} para a finalização da tarefa...");
+                        minutesRemain03Displayed = true;
+                    }
+                    else if (!minutesRemain05Displayed && tempoDecorrido < tempoEstimado && ((tempoEstimado - tempoDecorrido) < minutesRemain05))
+                    {
+                        Util.ShowToast(task, $"Faltam menos que {TimeToStr(minutesRemain05, false)} para a finalização da tarefa...");
+                        minutesRemain05Displayed = true;
+                    }
+                }
+                if (!minutesFinishDisplayed && tempoDecorrido > tempoEstimado)
+                {
+                    Util.ShowToast(task, "O tempo da tarefa está finalizado!");
+                    minutesFinishDisplayed = true;
+                }
+            }
             else
                 TempoParado = (horaAtual - (HoraInicial + tempoDecorrido));
         }
@@ -170,7 +206,7 @@ namespace TaskCounter
         {
             if ((rbCompletada.Checked) || (rbCancelada.Checked))
             {
-                lbTask.Font = new Font(lbTask.Font,  FontStyle.Strikeout | FontStyle.Italic);
+                lbTask.Font = new Font(lbTask.Font, FontStyle.Strikeout | FontStyle.Italic);
                 btStartStop.Enabled = false;
                 EndTask();
             }
@@ -202,6 +238,10 @@ namespace TaskCounter
                 txETA.Visible = false;
                 lbOk.Visible = false;
                 btStartStop.Enabled = !((rbCompletada.Checked) || (rbCancelada.Checked));
+                minutesRemain01Displayed = false;
+                minutesRemain03Displayed = false;
+                minutesRemain05Displayed = false;
+                minutesFinishDisplayed = false;
             }
             catch (Exception ex)
             {
@@ -218,8 +258,8 @@ namespace TaskCounter
         private void rbEmAndamento_CheckedChanged(object sender, EventArgs e)
         {
             var radioButton = (from r in gbStatus.Controls.OfType<RadioButton>()
-                              where r.Checked
-                              select r).FirstOrDefault();
+                               where r.Checked
+                               select r).FirstOrDefault();
 
             var novoStatus = (StatusTarefa)Convert.ToInt32(radioButton.Tag);
 

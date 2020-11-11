@@ -21,7 +21,7 @@ namespace TaskCounter
         {
             ctTask ctt = new ctTask();
 
-            ctt.Dock = System.Windows.Forms.DockStyle.Top;
+            ctt.Dock = DockStyle.Top;
             ctt.Status = status;
             ctt.HoraInicial = TimeSpan.Zero;
             ctt.Task = taskName;
@@ -46,7 +46,14 @@ namespace TaskCounter
         {
             try
             {
-                AddTask(txTask.Text, TimeSpan.Parse(txETA.Text), ctTask.StatusTarefa.EmEspera);
+                if (txTask.Text.Contains("\r\n"))
+                {
+                    var tasks = txTask.Text.Split(new [] { "\r\n" }, StringSplitOptions.RemoveEmptyEntries);
+                    foreach (var task in tasks)
+                        AddTask(task, TimeSpan.FromMinutes(60), ctTask.StatusTarefa.EmEspera);
+                }
+                else
+                    AddTask(txTask.Text, TimeSpan.Parse(txETA.Text), ctTask.StatusTarefa.EmEspera);
                 txTask.ResetText();
                 txETA.ResetText();
                 txTask.Focus();

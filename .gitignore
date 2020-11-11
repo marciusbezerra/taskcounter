@@ -1,0 +1,5 @@
+/bin/Debug
+/bin/Release
+/obj/x86/Debug
+/obj/x86/Release
+/.vs/TaskCounter/v16/*.suo
