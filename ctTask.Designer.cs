@@ -49,16 +49,17 @@
             // 
             // lbTask
             // 
-            this.lbTask.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.lbTask.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lbTask.AutoEllipsis = true;
             this.lbTask.Font = new System.Drawing.Font("Arial Narrow", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbTask.Location = new System.Drawing.Point(123, 3);
+            this.lbTask.Location = new System.Drawing.Point(164, 4);
+            this.lbTask.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbTask.Name = "lbTask";
-            this.lbTask.Size = new System.Drawing.Size(395, 105);
+            this.lbTask.Size = new System.Drawing.Size(527, 129);
             this.lbTask.TabIndex = 1;
             this.lbTask.Text = "task task task task task task task task task task task task task task task task !" +
-                "";
+    "";
             this.lbTask.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lbStart
@@ -66,9 +67,10 @@
             this.lbStart.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lbStart.AutoSize = true;
             this.lbStart.Font = new System.Drawing.Font("Arial Narrow", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbStart.Location = new System.Drawing.Point(514, 39);
+            this.lbStart.Location = new System.Drawing.Point(685, 48);
+            this.lbStart.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbStart.Name = "lbStart";
-            this.lbStart.Size = new System.Drawing.Size(156, 33);
+            this.lbStart.Size = new System.Drawing.Size(202, 43);
             this.lbStart.TabIndex = 2;
             this.lbStart.Text = "00:00:00:000";
             // 
@@ -77,9 +79,10 @@
             this.lbEnlapsed.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lbEnlapsed.AutoSize = true;
             this.lbEnlapsed.Font = new System.Drawing.Font("Arial Narrow", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbEnlapsed.Location = new System.Drawing.Point(824, 39);
+            this.lbEnlapsed.Location = new System.Drawing.Point(1099, 48);
+            this.lbEnlapsed.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbEnlapsed.Name = "lbEnlapsed";
-            this.lbEnlapsed.Size = new System.Drawing.Size(156, 33);
+            this.lbEnlapsed.Size = new System.Drawing.Size(202, 43);
             this.lbEnlapsed.TabIndex = 6;
             this.lbEnlapsed.Text = "00:00:00:000";
             // 
@@ -87,9 +90,10 @@
             // 
             this.btStartStop.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btStartStop.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btStartStop.Location = new System.Drawing.Point(977, 36);
+            this.btStartStop.Location = new System.Drawing.Point(1303, 44);
+            this.btStartStop.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btStartStop.Name = "btStartStop";
-            this.btStartStop.Size = new System.Drawing.Size(34, 35);
+            this.btStartStop.Size = new System.Drawing.Size(45, 43);
             this.btStartStop.TabIndex = 7;
             this.btStartStop.Text = ">";
             this.btStartStop.UseVisualStyleBackColor = true;
@@ -104,9 +108,10 @@
             this.lbETA.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lbETA.AutoSize = true;
             this.lbETA.Font = new System.Drawing.Font("Arial Narrow", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbETA.Location = new System.Drawing.Point(668, 39);
+            this.lbETA.Location = new System.Drawing.Point(891, 48);
+            this.lbETA.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbETA.Name = "lbETA";
-            this.lbETA.Size = new System.Drawing.Size(156, 33);
+            this.lbETA.Size = new System.Drawing.Size(202, 43);
             this.lbETA.TabIndex = 3;
             this.lbETA.TabStop = true;
             this.lbETA.Text = "00:00:00:000";
@@ -117,10 +122,11 @@
             this.txETA.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.txETA.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txETA.Font = new System.Drawing.Font("Agency FB", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txETA.Location = new System.Drawing.Point(685, 39);
+            this.txETA.Location = new System.Drawing.Point(913, 48);
+            this.txETA.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txETA.Mask = "00:00";
             this.txETA.Name = "txETA";
-            this.txETA.Size = new System.Drawing.Size(54, 42);
+            this.txETA.Size = new System.Drawing.Size(71, 50);
             this.txETA.TabIndex = 4;
             this.txETA.Visible = false;
             // 
@@ -129,9 +135,10 @@
             this.lbOk.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lbOk.AutoSize = true;
             this.lbOk.Font = new System.Drawing.Font("Arial Narrow", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbOk.Location = new System.Drawing.Point(745, 39);
+            this.lbOk.Location = new System.Drawing.Point(993, 48);
+            this.lbOk.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbOk.Name = "lbOk";
-            this.lbOk.Size = new System.Drawing.Size(47, 33);
+            this.lbOk.Size = new System.Drawing.Size(60, 43);
             this.lbOk.TabIndex = 5;
             this.lbOk.TabStop = true;
             this.lbOk.Text = "Ok";
@@ -145,9 +152,11 @@
             this.gbStatus.Controls.Add(this.rbDiaria);
             this.gbStatus.Controls.Add(this.rbCompletada);
             this.gbStatus.Controls.Add(this.rbEmAndamento);
-            this.gbStatus.Location = new System.Drawing.Point(4, 4);
+            this.gbStatus.Location = new System.Drawing.Point(5, 5);
+            this.gbStatus.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.gbStatus.Name = "gbStatus";
-            this.gbStatus.Size = new System.Drawing.Size(113, 104);
+            this.gbStatus.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.gbStatus.Size = new System.Drawing.Size(151, 128);
             this.gbStatus.TabIndex = 8;
             this.gbStatus.TabStop = false;
             this.gbStatus.Text = "Status";
@@ -155,9 +164,10 @@
             // rbEmEspera
             // 
             this.rbEmEspera.AutoSize = true;
-            this.rbEmEspera.Location = new System.Drawing.Point(7, 83);
+            this.rbEmEspera.Location = new System.Drawing.Point(9, 102);
+            this.rbEmEspera.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.rbEmEspera.Name = "rbEmEspera";
-            this.rbEmEspera.Size = new System.Drawing.Size(75, 17);
+            this.rbEmEspera.Size = new System.Drawing.Size(97, 21);
             this.rbEmEspera.TabIndex = 4;
             this.rbEmEspera.TabStop = true;
             this.rbEmEspera.Tag = "4";
@@ -168,9 +178,10 @@
             // rbCancelada
             // 
             this.rbCancelada.AutoSize = true;
-            this.rbCancelada.Location = new System.Drawing.Point(7, 66);
+            this.rbCancelada.Location = new System.Drawing.Point(9, 81);
+            this.rbCancelada.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.rbCancelada.Name = "rbCancelada";
-            this.rbCancelada.Size = new System.Drawing.Size(76, 17);
+            this.rbCancelada.Size = new System.Drawing.Size(96, 21);
             this.rbCancelada.TabIndex = 3;
             this.rbCancelada.TabStop = true;
             this.rbCancelada.Tag = "3";
@@ -181,9 +192,10 @@
             // rbDiaria
             // 
             this.rbDiaria.AutoSize = true;
-            this.rbDiaria.Location = new System.Drawing.Point(7, 49);
+            this.rbDiaria.Location = new System.Drawing.Point(9, 60);
+            this.rbDiaria.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.rbDiaria.Name = "rbDiaria";
-            this.rbDiaria.Size = new System.Drawing.Size(52, 17);
+            this.rbDiaria.Size = new System.Drawing.Size(66, 21);
             this.rbDiaria.TabIndex = 2;
             this.rbDiaria.TabStop = true;
             this.rbDiaria.Tag = "2";
@@ -194,9 +206,10 @@
             // rbCompletada
             // 
             this.rbCompletada.AutoSize = true;
-            this.rbCompletada.Location = new System.Drawing.Point(7, 32);
+            this.rbCompletada.Location = new System.Drawing.Point(9, 39);
+            this.rbCompletada.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.rbCompletada.Name = "rbCompletada";
-            this.rbCompletada.Size = new System.Drawing.Size(69, 17);
+            this.rbCompletada.Size = new System.Drawing.Size(88, 21);
             this.rbCompletada.TabIndex = 1;
             this.rbCompletada.TabStop = true;
             this.rbCompletada.Tag = "1";
@@ -207,9 +220,10 @@
             // rbEmAndamento
             // 
             this.rbEmAndamento.AutoSize = true;
-            this.rbEmAndamento.Location = new System.Drawing.Point(7, 15);
+            this.rbEmAndamento.Location = new System.Drawing.Point(9, 18);
+            this.rbEmAndamento.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.rbEmAndamento.Name = "rbEmAndamento";
-            this.rbEmAndamento.Size = new System.Drawing.Size(96, 17);
+            this.rbEmAndamento.Size = new System.Drawing.Size(124, 21);
             this.rbEmAndamento.TabIndex = 0;
             this.rbEmAndamento.TabStop = true;
             this.rbEmAndamento.Tag = "0";
@@ -221,9 +235,10 @@
             // 
             this.lnkRemover.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.lnkRemover.AutoSize = true;
-            this.lnkRemover.Location = new System.Drawing.Point(956, 91);
+            this.lnkRemover.Location = new System.Drawing.Point(1275, 112);
+            this.lnkRemover.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lnkRemover.Name = "lnkRemover";
-            this.lnkRemover.Size = new System.Drawing.Size(50, 13);
+            this.lnkRemover.Size = new System.Drawing.Size(65, 17);
             this.lnkRemover.TabIndex = 9;
             this.lnkRemover.TabStop = true;
             this.lnkRemover.Text = "Remover";
@@ -231,7 +246,7 @@
             // 
             // ctTask
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.lnkRemover);
             this.Controls.Add(this.gbStatus);
@@ -243,8 +258,9 @@
             this.Controls.Add(this.lbStart);
             this.Controls.Add(this.lbTask);
             this.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "ctTask";
-            this.Size = new System.Drawing.Size(1014, 112);
+            this.Size = new System.Drawing.Size(1352, 138);
             this.gbStatus.ResumeLayout(false);
             this.gbStatus.PerformLayout();
             this.ResumeLayout(false);

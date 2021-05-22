@@ -1,12 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Linq;
-using System.Text;
 using System.Windows.Forms;
 using System.IO;
+using System.Diagnostics;
+using System.Drawing;
+using System.Text.RegularExpressions;
 
 namespace TaskCounter
 {
@@ -15,26 +13,108 @@ namespace TaskCounter
         public frmMain()
         {
             InitializeComponent();
+            tlp.ColumnCount = 1;
         }
 
-        private void AddTask(string taskName, TimeSpan ETA, ctTask.StatusTarefa status)
+        private void AddTask(string taskName, TimeSpan ETA, ctTask.StatusTarefa status, int row = -1)
         {
             ctTask ctt = new ctTask();
+            ctt.ContextMenuStrip = contextMenuStrip1;
+            ctt.AllowDrop = true;
+            ctt.DragDrop += Ctt_DragDrop;
+            ctt.DragEnter += Ctt_DragEnter;
+            ctt.MouseMove += Ctt_MouseMove;
 
             ctt.Dock = DockStyle.Top;
             ctt.Status = status;
             ctt.HoraInicial = TimeSpan.Zero;
-            ctt.Task = taskName;
+            ctt.Task = taskName.ToUpperInvariant();
             ctt.TempoDecorrido = TimeSpan.Zero;
             ctt.TempoEstimado = ETA;
 
-            int r = tlp.RowCount++;
+            tlp.RowCount++;
+
+            row = row >= 0 ? row : tlp.RowCount - 1;
+
+            foreach (Control c in tlp.Controls)
+            {
+                var r = tlp.GetRow(c);
+                if (r >= row) tlp.SetRow(c, r + 1);
+            }
+
             RowStyle style = new RowStyle(SizeType.AutoSize);
             tlp.RowStyles.Add(style);
 
             ctt.OnChangeStatus += new ctTask.OnChangeStatusHandler(ctt_OnChangeStatus);
+            ctt.OnTaskRemoved += Ctt_OnTaskRemoved;
 
-            tlp.Controls.Add(ctt, 0, r);
+            tlp.Controls.Add(ctt, 0, row);
+        }
+
+        private void RemoveTask(ctTask task)
+        {
+            var row = tlp.GetRow(task);
+
+            foreach (Control c in tlp.Controls)
+            {
+                var r = tlp.GetRow(c);
+                if (r >= row) tlp.SetRow(c, r - 1);
+            }
+
+            tlp.Controls.Remove(task);
+            tlp.RowCount--;
+        }
+
+        private void Ctt_OnTaskRemoved(ctTask task)
+        {
+            RemoveTask(task);
+        }
+
+        private ctTask currentDragTask;
+
+        private void Ctt_MouseMove(object sender, MouseEventArgs e)
+        {
+            var ct = sender as ctTask;
+            if (e.Button == MouseButtons.Left && currentDragTask == null)
+            {
+                currentDragTask = ct;
+                currentDragTask.BorderStyle = BorderStyle.FixedSingle;
+                currentDragTask.BackColor = Color.White;
+                tlp.DoDragDrop(currentDragTask, DragDropEffects.Move);
+            }
+            else if (currentDragTask != null)
+            {
+                currentDragTask.BorderStyle = BorderStyle.None;
+                currentDragTask.BackColor = SystemColors.Control;
+                currentDragTask = null;
+            }
+        }
+
+        private void Ctt_DragEnter(object sender, DragEventArgs e)
+        {
+            Debug.WriteLine("Enter: " + (sender as ctTask).Task);
+            e.Effect = DragDropEffects.All;
+            if (currentDragTask != null)
+            {
+                var ct = sender as ctTask;
+                var row = tlp.GetRow(ct);
+                foreach (Control c in tlp.Controls)
+                {
+                    var r = tlp.GetRow(c);
+                    if (r >= row) tlp.SetRow(c, r + 1);
+                }
+                tlp.SetRow(currentDragTask, row);
+            }
+        }
+
+        private void Ctt_DragDrop(object sender, DragEventArgs e)
+        {
+            if (currentDragTask != null)
+            {
+                currentDragTask.BorderStyle = BorderStyle.None;
+                currentDragTask.BackColor = SystemColors.Control;
+                currentDragTask = null;
+            }
         }
 
         void ctt_OnChangeStatus(ctTask.StatusTarefa novoStatus)
@@ -48,9 +128,20 @@ namespace TaskCounter
             {
                 if (txTask.Text.Contains("\r\n"))
                 {
-                    var tasks = txTask.Text.Split(new [] { "\r\n" }, StringSplitOptions.RemoveEmptyEntries);
+                    var tasks = txTask.Text.Split(new[] { "\r\n" }, StringSplitOptions.RemoveEmptyEntries);
                     foreach (var task in tasks)
-                        AddTask(task, TimeSpan.FromMinutes(60), ctTask.StatusTarefa.EmEspera);
+                    {
+                        var time = TimeSpan.FromMinutes(60);
+                        var taskUpper = task.ToUpperInvariant();
+                        var r = Regex.Match(task, @"\d{1,2}:\d{2}");
+                        if (r.Success)
+                        {
+                            var timeStr = r.Value;
+                            time = TimeSpan.Parse(timeStr);
+                            taskUpper = Regex.Replace(task, @"\d{1,2}:\d{2}", "").Trim();
+                        }
+                        AddTask(taskUpper, time, ctTask.StatusTarefa.EmEspera);
+                    }
                 }
                 else
                     AddTask(txTask.Text, TimeSpan.Parse(txETA.Text), ctTask.StatusTarefa.EmEspera);
@@ -142,7 +233,7 @@ namespace TaskCounter
         private void DeleteAllTasks()
         {
             tlp.Controls.Clear();
-            tlp.RowCount = 1;
+            tlp.RowCount = 0;
         }
 
         private static string GetDataPath()
@@ -181,6 +272,26 @@ namespace TaskCounter
                 else
                     ctt.Visible = (ctt.Status == (ctTask.StatusTarefa)exibir);
             }
+        }
+
+        private void toolStripMenuItemClone_Click(object sender, EventArgs e)
+        {
+            var ct = (ctTask)((sender as ToolStripItem).Owner as ContextMenuStrip).SourceControl;
+            var row = tlp.GetRow(ct);
+            AddTask(ct.Task, ct.TempoEstimado, ct.Status, row);
+        }
+
+        private void toolStripMenuItemSplit_Click(object sender, EventArgs e)
+        {
+            var menuItem = (sender as ToolStripItem);
+            var splitCount = Convert.ToDouble(menuItem.Text);
+            var ct = (ctTask)((menuItem.Owner as ToolStripDropDownMenu).OwnerItem.Owner as ContextMenuStrip).SourceControl;
+            var ctMiliseconds = ct.TempoEstimado.TotalMilliseconds;
+            var splitMiliseconds = ctMiliseconds / splitCount;
+            var row = tlp.GetRow(ct);
+            for (int i = 0; i < splitCount; i++)
+                AddTask(ct.Task, TimeSpan.FromMilliseconds(splitMiliseconds), ct.Status, row);
+            RemoveTask(ct);
         }
     }
 }

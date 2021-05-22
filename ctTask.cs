@@ -18,6 +18,9 @@ namespace TaskCounter
         public delegate void OnChangeStatusHandler(StatusTarefa novoStatus);
         public event OnChangeStatusHandler OnChangeStatus;
 
+        public delegate void OnTaskRemovedHandler(ctTask task);
+        public event OnTaskRemovedHandler OnTaskRemoved;
+
         public enum StatusTarefa
         {
             EmAndamento = 0,
@@ -252,7 +255,7 @@ namespace TaskCounter
         private void lnkRemover_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             if (Util.Confirm("Remover esta tarefa?") == DialogResult.Yes)
-                Parent.Controls.Remove(this);
+                OnTaskRemoved?.Invoke(this);
         }
 
         private void rbEmAndamento_CheckedChanged(object sender, EventArgs e)
@@ -272,8 +275,7 @@ namespace TaskCounter
                     break;
             }
 
-            if (OnChangeStatus != null)
-                OnChangeStatus(novoStatus);
+            OnChangeStatus?.Invoke(novoStatus);
         }
     }
 }
